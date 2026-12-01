@@ -1,8 +1,9 @@
 const mongoose=require('mongoose')
+require('dotenv').config()
 let connection=async()=>{
     try{
 
-      await mongoose.connect('mongodb://localhost:27017/secedbwinin')
+      await mongoose.connect(process.env.MONGODBURL)
       console.log("db connected")
     }catch(error){
       console.log(error.message)
