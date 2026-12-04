@@ -1,4 +1,6 @@
 const mongoose=require('mongoose')
+let dns=require('dns')
+dns.setServers(['8.8.8.8','8.8.4.4'])
 require('dotenv').config()
 let connection=async()=>{
     try{

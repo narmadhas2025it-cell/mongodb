@@ -1,9 +1,11 @@
 const express = require('express');
 const morgan = require('morgan')
 let cors=require('cors')
+const helmet=require('helmet')
 const connection = require('./config/db')
 const product = require('./models/productmodel')
 const limiter=require('./middlewares/ratelimit.js')
+const globalerrors=require('./middlewares/globalcatches.js')
 const productrouter=require('./routes/productroutes.js')
 const userrouter=require('./routes/userroutes.js')
 // const Users=require('./models/usermodel.js')
@@ -23,9 +25,14 @@ app.use(cors({
 }))
 
 app.use(limiter)
+app.use(helmet())
+
 
 app.use('/',productrouter)
 app.use('/api',userrouter)
+
+app.use(globalerrors)
+
 app.get('/health',(req,res)=>{
     res.json({msg:"server is active "})
 })
