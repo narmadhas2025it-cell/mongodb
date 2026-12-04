@@ -5,11 +5,11 @@ let sendemail=async(email,username)=>{
 //create a transporter
 //compose your message
 //send the email
-const transporter=  await nodemailer.createTransport({
+const transporter=  nodemailer.createTransport({
     service:'gmail',
     auth:{
         user:process.env.GMAILUSER,
-        pass:Process.env.GMAILPASS
+        pass:process.env.GMAILPASS
 
     }
 })
