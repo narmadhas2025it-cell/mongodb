@@ -8,13 +8,14 @@ const limiter=require('./middlewares/ratelimit.js')
 const globalerrors=require('./middlewares/globalcatches.js')
 const productrouter=require('./routes/productroutes.js')
 const userrouter=require('./routes/userroutes.js')
+const compression = require('compression');
 // const Users=require('./models/usermodel.js')
 // const bcrypt=require('bcrypt')
 // const sendemail=require('./utils/gmail')
 // const jwt=require('jsonwebtoken')
 require('dotenv').config()
 const app = express();
-const port = process.env.PORT||3000
+const port = process.env.PORT||5000
 
 //To register a MIDDLEWARE
 app.use(express.json())
@@ -31,6 +32,7 @@ app.use(helmet())
 app.use('/',productrouter)
 app.use('/api',userrouter)
 
+app.use(compression())
 app.use(globalerrors)
 
 app.get('/health',(req,res)=>{
